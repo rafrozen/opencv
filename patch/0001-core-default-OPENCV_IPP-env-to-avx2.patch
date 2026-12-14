@@ -1,0 +1,25 @@
+From 1579eb96ed903d17ae766b44449655c75d55018e Mon Sep 17 00:00:00 2001
+From: loy <loyx2022@126.com>
+Date: Mon, 14 Dec 2026 19:55:38 +0800
+Subject: [PATCH]  core: default OPENCV_IPP env to avx2
+
+---
+ modules/core/src/system.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/modules/core/src/system.cpp b/modules/core/src/system.cpp
+index d10d8601f0..e607bcc21d 100644
+--- a/modules/core/src/system.cpp
++++ b/modules/core/src/system.cpp
+@@ -2524,7 +2524,7 @@ public:
+         }
+         ippFeatures = cpuFeatures;
+ 
+-        std::string env = utils::getConfigurationParameterString("OPENCV_IPP");
++        std::string env = utils::getConfigurationParameterString("OPENCV_IPP", "avx2");
+         if(!env.empty())
+         {
+ #if IPP_VERSION_X100 >= 201900
+-- 
+2.56.1.windows.2
+
